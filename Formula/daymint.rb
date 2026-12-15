@@ -1,8 +1,8 @@
 class Daymint < Formula
   desc "macOS menu bar tracker for scheduled earnings and paid time"
   homepage "https://daymint.huib.in/"
-  url "https://daymint.huib.in/source/Daymint-1.0.tar.gz"
-  sha256 "ce108b6e3e79dfc08bdf62b6cd5af4cb77bff44db86960223e4c607592020b1e"
+  url "https://daymint.huib.in/source/Daymint-1.1.tar.gz"
+  sha256 "f6a2c99bf0812adbb556bdb21db187bb86ead4c0eb470cdf82317f54b3d03cdc"
   license "MIT"
 
   depends_on arch: :arm64
@@ -22,6 +22,6 @@ class Daymint < Formula
     app = libexec/"日进.app"
     assert_path_exists app/"Contents/MacOS/Daymint"
     system "/usr/bin/codesign", "--verify", "--strict", app
-    assert_equal "1.0", shell_output("/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' #{(app/"Contents/Info.plist").to_s.shellescape}").strip
+    assert_equal "1.1", shell_output("/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' #{(app/"Contents/Info.plist").to_s.shellescape}").strip
   end
 end
